@@ -1,0 +1,28 @@
+const { test } = require('node:test');
+const assert = require('node:assert');
+const { parseAmount } = require('./amount');
+
+const cases = [
+  ['50000 an trua', 50000, 'an trua'],
+  ['50k cafe', 50000, 'cafe'],
+  ['50.5k cafe', 50500, 'cafe'],
+  ['50.000 an trua', 50000, 'an trua'],
+  ['1.500.000 tien nha', 1500000, 'tien nha'],
+  ['1,500,000 tien nha', 1500000, 'tien nha'],
+  ['1.5tr hoc phi', 1500000, 'hoc phi'],
+  ['1,5tr hoc phi', 1500000, 'hoc phi'],
+  ['50000đ an trua', 50000, 'an trua'],
+  ['  200k  xang  ', 200000, 'xang'],
+];
+
+for (const [input, amount, rest] of cases) {
+  test(`parseAmount(${JSON.stringify(input)})`, () => {
+    assert.deepStrictEqual(parseAmount(input), { amount, rest });
+  });
+}
+
+test('tu choi so khong hop le hoac qua lon', () => {
+  assert.strictEqual(parseAmount('an trua'), null);
+  assert.strictEqual(parseAmount('0 cafe'), null);
+  assert.strictEqual(parseAmount('9999999999999 go nham'), null);
+});
