@@ -11,6 +11,10 @@ const cases = [
   ['1,500,000 tien nha', 1500000, 'tien nha'],
   ['1.5tr hoc phi', 1500000, 'hoc phi'],
   ['1,5tr hoc phi', 1500000, 'hoc phi'],
+  ['1.234tr hoc phi', 1234000, 'hoc phi'],
+  ['1,234tr hoc phi', 1234000, 'hoc phi'],
+  ['2tr5 tien nha', 2500000, 'tien nha'],
+  ['50k5 cafe', 50500, 'cafe'],
   ['50000đ an trua', 50000, 'an trua'],
   ['  200k  xang  ', 200000, 'xang'],
 ];
