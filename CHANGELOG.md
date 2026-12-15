@@ -1,0 +1,14 @@
+# Changelog
+
+## Unreleased
+
+- Add GitHub Actions test workflow for Node.js 20 and 22.
+- Add contributing guide and deployment notes.
+
+## 1.0.0 — 2026-12-14
+
+- Initial public release.
+- Record expenses from Vietnamese shorthand messages.
+- Weekly and monthly summaries, CSV export, and delete-last-entry command.
+- Private-chat and allowlist checks, CSV formula-injection protection, and
+  fail-closed startup when required configuration is missing.

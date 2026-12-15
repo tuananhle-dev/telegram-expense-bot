@@ -1,1 +1,18 @@
-{"dependencies":{"mysql2":"^3.9.0","node-telegram-bot-api":"^0.66.0"},"description":"Self-hosted Telegram bot for recording personal expenses in Vietnamese shorthand, backed by MySQL","license":"MIT","main":"index.js","name":"telegram-expense-bot","scripts":{"start":"node index.js","test":"node --test amount.test.js"},"version":"1.0.0"}
+{
+  "dependencies": {
+    "mysql2": "^3.9.0",
+    "node-telegram-bot-api": "^0.66.0"
+  },
+  "description": "Self-hosted Telegram bot for recording personal expenses in Vietnamese shorthand, backed by MySQL",
+  "license": "MIT",
+  "main": "index.js",
+  "name": "telegram-expense-bot",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test amount.test.js"
+  },
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=18"
+  }
+}

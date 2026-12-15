@@ -1,5 +1,7 @@
 # Telegram Expense Bot
 
+[![Tests](https://github.com/tuananhle-dev/telegram-expense-bot/actions/workflows/test.yml/badge.svg)](https://github.com/tuananhle-dev/telegram-expense-bot/actions/workflows/test.yml)
+
 A small, self-hosted Telegram bot for recording personal expenses in Vietnamese
 shorthand, backed by MySQL. Send a message like `50k cafe` or `1,5tr tien nha`
 and the bot stores the amount with your note.
@@ -25,6 +27,8 @@ and the bot stores the amount with your note.
 
 ## Setup
 
+Requirements: Node.js 18 or newer and a MySQL database.
+
 1. Create a bot with [@BotFather](https://t.me/BotFather) and copy the token.
 2. Find your numeric Telegram user ID (for example via @userinfobot).
 3. Create a MySQL database and user for the bot.
@@ -47,6 +51,15 @@ npm start
 | `MYSQL_USER` | yes | MySQL user |
 | `MYSQL_PASSWORD` | yes | MySQL password |
 | `MYSQL_DATABASE` | yes | MySQL database name |
+
+## Deployment notes
+
+- Run exactly one instance per bot token. Telegram long polling allows only
+  one active poller, so a second copy causes update conflicts.
+- Keep `.env` outside version control and restrict who can read it on the host.
+- Use a dedicated MySQL user with access only to this bot's database, and back
+  up that database before upgrading.
+- Test changes with a separate BotFather bot and throwaway database first.
 
 ## Tests
 
