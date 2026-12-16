@@ -43,10 +43,20 @@ for (const key of ['MYSQL_USER', 'MYSQL_PASSWORD', 'MYSQL_DATABASE']) {
 
 const bot = new TelegramBot(TOKEN, { polling: true });
 
-let pool = null;
-async function db() {
-  if (pool) return pool;
-  pool = mysql.createPool({
+// Cache promise khoi tao, khong cache pool chua san sang: hai tin nhan dau
+// tien den cung luc thi tin thu hai phai cho CREATE TABLE xong moi ghi duoc,
+// neu khong se loi "table doesn't exist" tren database moi. Khoi tao loi thi
+// xoa cache de tin nhan sau thu lai thay vi ket cung mot pool hong.
+let poolPromise = null;
+function db() {
+  if (!poolPromise) {
+    poolPromise = initDb().catch((e) => { poolPromise = null; throw e; });
+  }
+  return poolPromise;
+}
+
+async function initDb() {
+  const pool = mysql.createPool({
     host: process.env.MYSQL_HOST || 'localhost',
     port: Number(process.env.MYSQL_PORT || 3306),
     user: process.env.MYSQL_USER,
@@ -195,4 +205,10 @@ bot.onText(/\/xoa\s+(\d+)/, async (msg, match) => { try {
 // Loi polling co the chua URL kem token, che token truoc khi ghi log.
 bot.on('polling_error', (e) =>
   console.error('Polling error:', String(e.message).split(TOKEN).join('***')));
+
+// Cac lenh gui tin (sendMessage) khong await: Telegram loi (nguoi dung chan
+// bot, mat mang) se thanh unhandled rejection va Node >= 15 tu tat process.
+// Bat o day, ghi log da che token, bot tiep tuc chay thay vi sap.
+process.on('unhandledRejection', (e) =>
+  console.error('Unhandled rejection:', String(e && e.message || e).split(TOKEN).join('***')));
 console.log('Bot ghi chi phi da chay (polling).');

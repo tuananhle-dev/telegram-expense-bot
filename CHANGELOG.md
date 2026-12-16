@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Fix a startup race where a second message arriving during database
+  initialization could fail on a fresh database, and keep the bot running
+  when a Telegram send fails instead of crashing on an unhandled rejection.
 - Add GitHub Actions test workflow for Node.js 20 and 22.
 - Add contributing guide and deployment notes.
 
