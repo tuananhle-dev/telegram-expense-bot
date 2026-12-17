@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Update GitHub Actions to Node 24-native majors (checkout v7,
+  setup-node v7) to clear the Node 20 deprecation warning, and add
+  monthly Dependabot updates for GitHub Actions.
 - Parse spelled-out Vietnamese units (`50 nghìn`, `50 ngàn`, `1 triệu`,
   with or without diacritics) instead of recording the bare number, and
   drop a trailing currency suffix (`50kđ`, `50000vnd`) from the note.
