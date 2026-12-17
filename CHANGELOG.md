@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Parse spelled-out Vietnamese units (`50 nghìn`, `50 ngàn`, `1 triệu`,
+  with or without diacritics) instead of recording the bare number, and
+  drop a trailing currency suffix (`50kđ`, `50000vnd`) from the note.
+
 - Fix a startup race where a second message arriving during database
   initialization could fail on a fresh database, and keep the bot running
   when a Telegram send fails instead of crashing on an unhandled rejection.

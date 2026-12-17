@@ -17,6 +17,14 @@ const cases = [
   ['50k5 cafe', 50500, 'cafe'],
   ['50000đ an trua', 50000, 'an trua'],
   ['  200k  xang  ', 200000, 'xang'],
+  ['50 nghìn cafe', 50000, 'cafe'],
+  ['50 ngàn cafe', 50000, 'cafe'],
+  ['50 nghin cafe', 50000, 'cafe'],
+  ['1 triệu tiền nhà', 1000000, 'tiền nhà'],
+  ['1,5 triệu học phí', 1500000, 'học phí'],
+  ['50kđ', 50000, ''],
+  ['50000vnd', 50000, ''],
+  ['50000 đ', 50000, ''],
 ];
 
 for (const [input, amount, rest] of cases) {

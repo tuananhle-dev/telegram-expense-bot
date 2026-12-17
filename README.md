@@ -9,7 +9,7 @@ and the bot stores the amount with your note.
 ## Features
 
 - Parses Vietnamese amount shorthand: `50k`, `50.000`, `1.500.000`,
-  `1,500,000`, `1.5tr`, `1,5tr`, with optional `đ` suffix.
+  `1,500,000`, `1.5tr`, `1,5tr`, `50 nghìn`, `1 triệu`, with optional `đ` suffix.
 - Private chats only, and only for the Telegram user IDs you allow.
 - Weekly and monthly summaries, CSV export (Vietnam timezone), delete last entry.
 - CSV formula-injection protection, temporary export files removed after sending,
@@ -23,7 +23,8 @@ and the bot stores the amount with your note.
 - `/tuan` — last 7 days summary
 - `/thang` — current month summary
 - `/xuat` — export CSV
-- `/xoa` — delete the most recent entry
+- `/homnay` — today's summary
+- `/xoa <id>` — delete an entry by its id
 
 ## Setup
 
@@ -67,7 +68,7 @@ npm start
 npm test
 ```
 
-The amount parser is covered by 11 unit tests.
+The amount parser is covered by 23 unit tests.
 
 ## License
 
