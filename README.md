@@ -9,9 +9,9 @@ and the bot stores the amount with your note.
 ## Features
 
 - Parses Vietnamese amount shorthand: `50k`, `50.000`, `1.500.000`,
-  `1,500,000`, `1.5tr`, `1,5tr`, `50 nghìn`, `1 triệu`, with optional `đ` suffix.
+  `1,500,000`, `1.5tr`, `1,5tr`, `50 nghìn`, `1 triệu`, `2 tỷ`, with optional `đ`/`đồng` suffix.
 - Private chats only, and only for the Telegram user IDs you allow.
-- Weekly and monthly summaries, CSV export (Vietnam timezone), delete last entry.
+- Weekly and monthly summaries, CSV export (Vietnam timezone), delete by entry id.
 - CSV formula-injection protection, temporary export files removed after sending,
   bot token redacted from error logs.
 - Fails closed: the bot refuses to start without a bot token, an allowlist,
@@ -28,7 +28,9 @@ and the bot stores the amount with your note.
 
 ## Setup
 
-Requirements: Node.js 18 or newer and a MySQL database.
+Requirements: Node.js 18 or newer and a MySQL database. Loading the
+`.env` file automatically needs Node.js 20.12 or newer; on older Node,
+export the variables in your shell or service manager instead.
 
 1. Create a bot with [@BotFather](https://t.me/BotFather) and copy the token.
 2. Find your numeric Telegram user ID (for example via @userinfobot).
@@ -48,7 +50,8 @@ npm start
 | --- | --- | --- |
 | `BOT_TOKEN` | yes | Telegram bot token from BotFather |
 | `TELEGRAM_USER_ID` | yes | Comma-separated allowlist of numeric user IDs |
-| `MYSQL_HOST` | yes | MySQL host |
+| `MYSQL_HOST` | no | MySQL host (default `localhost`) |
+| `MYSQL_PORT` | no | MySQL port (default `3306`) |
 | `MYSQL_USER` | yes | MySQL user |
 | `MYSQL_PASSWORD` | yes | MySQL password |
 | `MYSQL_DATABASE` | yes | MySQL database name |
@@ -68,7 +71,7 @@ npm start
 npm test
 ```
 
-The amount parser is covered by 23 unit tests.
+The amount parser is covered by 29 unit tests.
 
 ## License
 

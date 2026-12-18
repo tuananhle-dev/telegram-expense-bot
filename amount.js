@@ -1,5 +1,5 @@
 // Doc so tien tieng Viet: 50000, 50k, 50.000, 1.500.000, 1,500,000,
-// 1.5tr, 1,5tr, 1.234tr, 2tr5, 50.5k, 50 nghin, 50 ngan, 1 trieu
+// 1.5tr, 1,5tr, 1.234tr, 2tr5, 50.5k, 50 nghin, 50 ngan, 1 trieu, 2 ty
 // (co dau hoac khong dau). Tra null neu khong doc duoc hoac so qua lon.
 // Don vi viet bang chu phai doc dung: "50 nghin" la 50.000d, khong phai 50d
 // kem ghi chu "nghin".
@@ -15,6 +15,8 @@ const MULTIPLIERS = {
   m: 1000000,
   'triệu': 1000000,
   trieu: 1000000,
+  'tỷ': 1000000000,
+  ty: 1000000000,
 };
 
 function parseAmount(text) {
@@ -22,7 +24,7 @@ function parseAmount(text) {
   // Chu so cuoi sau don vi viet tat la phan muoi: 2tr5 = 2,5 trieu.
   // Don vi dai nhat dung truoc (trieu truoc tr) de khong doc thieu chu.
   const m = input.match(
-    /^([\d.,]+)\s*(triệu|trieu|nghìn|nghin|ngàn|ngan|tr|k|m)?(\d)?(?=\s|$|đ|vnđ|vnd)/i
+    /^([\d.,]+)\s*(triệu|trieu|nghìn|nghin|ngàn|ngan|tỷ|ty|tr|k|m)?(\d)?(?=\s|$|đ|vnđ|vnd)/i
   );
   if (!m) return null;
   const unit = (m[2] || '').toLowerCase();
@@ -53,7 +55,10 @@ function parseAmount(text) {
   if (v <= 0 || v > MAX_AMOUNT) return null;
   // Duoi tien te dinh lien hoac dung rieng o cuoi ("50kđ", "50000 vnd")
   // khong phai ghi chu; bo di ke ca khi khong con chu nao phia sau.
-  const rest = input.slice(m[0].length).trim().replace(/^(đ|vnđ|vnd)(\s+|$)/i, '');
+  const rest = input.slice(m[0].length).trim()
+    .replace(/^(đ|vnđ|vnd)(\s+|$)/i, '')
+    // "50 nghin dong cafe": bo "dong" tien te, nhung giu "dong ho" (watch).
+    .replace(/^(đồng|dong)(\s+|$)(?!hồ(?=\s|$)|ho(?=\s|$))/i, '');
   return { amount: v, rest };
 }
 

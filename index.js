@@ -11,6 +11,10 @@
 // MySQL env vars: MYSQL_HOST, MYSQL_PORT,
 // MYSQL_USER, MYSQL_PASSWORD, MYSQL_DATABASE. Neu khong co MySQL thi bot tu luu
 // vao file SQLite local (can them dependency sqlite3 neu dung duong nay).
+// Doc .env neu co (Node >= 20.12 co process.loadEnvFile san, khong can them
+// dependency dotenv). Khong co file .env thi dung bien moi truong that cua
+// he thong, vd khi deploy tren host da khai bao env san.
+try { if (process.loadEnvFile) process.loadEnvFile(); } catch { /* khong co .env */ }
 const TelegramBot = require('node-telegram-bot-api');
 const mysql = require('mysql2/promise');
 const fs = require('fs');

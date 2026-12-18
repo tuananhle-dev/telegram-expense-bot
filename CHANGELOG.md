@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Parse the spelled-out billion unit (`2 tỷ`, `1,5 tỷ`, `2ty`) instead of
+  recording the bare number, and drop a trailing `đồng` currency word from
+  the note while keeping `đồng hồ` (watch) intact.
+- Load `.env` automatically on Node.js 20.12+ via the built-in
+  `process.loadEnvFile`, so following the README setup no longer fails with
+  a missing `BOT_TOKEN`; no new dependency. README also now matches the
+  code on delete-by-id and optional `MYSQL_HOST`/`MYSQL_PORT`.
+
 - Update GitHub Actions to Node 24-native majors (checkout v7,
   setup-node v7) to clear the Node 20 deprecation warning, and add
   monthly Dependabot updates for GitHub Actions.
